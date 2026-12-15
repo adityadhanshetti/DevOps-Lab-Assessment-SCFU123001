@@ -1,0 +1,17 @@
+name: Deploy
+
+on: push
+
+jobs:
+  run-command:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run basic command
+        run: |
+          echo "Triggered on push!"
+          ls -la
+          python3 main.py
